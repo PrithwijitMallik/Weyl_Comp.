@@ -121,10 +121,10 @@ total_time = st.sidebar.slider(
 
 snapshots = st.sidebar.slider(
     "Number of Snapshots",
-    min_value=1,
+    min_value=2,
     max_value=100,
-    value=1,
-    step=1
+    value=30,
+    step=1,
 )
 
 initial_condition = st.sidebar.selectbox(
