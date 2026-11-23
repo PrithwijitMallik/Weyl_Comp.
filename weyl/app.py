@@ -106,12 +106,11 @@ alpha = st.sidebar.slider(
 
 grid_size = st.sidebar.slider(
     "Spatial Resolution",
-    min_value=1,
-    max_value=1000,
-    value=1,
-    step=1,
+    min_value=3,
+    max_value=101,
+    value=61,
+    step=2,
 )
-
 total_time = st.sidebar.slider(
     "Total Simulation Time",
     min_value=0.1,
