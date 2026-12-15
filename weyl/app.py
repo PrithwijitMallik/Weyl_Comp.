@@ -13,7 +13,7 @@ from weyl.solver import (
     analytical_fourier_solution,
     calculate_rms_error,
 )
-
+from weyl.quantum.computing.streamlit_dashboard import render_quantum_dashboard
 #-----------------
 #PAGE CONFIGURATION
 #-----------------
@@ -24,7 +24,17 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-#-----------------
+# Weyl workspace navigation
+workspace = st.sidebar.radio(
+    "Scientific Workspace",
+    ["Heat Equation Solver", "Quantum Computing Lab"],
+)
+
+if workspace == "Quantum Computing Lab":
+    render_quantum_dashboard()
+    st.stop()
+
+
 #VISUAL IDENTITY
 #-----------------
 
@@ -113,9 +123,9 @@ grid_size = st.sidebar.slider(
 )
 total_time = st.sidebar.slider(
     "Total Simulation Time",
-    min_value=0.1,
-    max_value=10.0,
-    value=0.01,
+    min_value=0.01,
+    max_value=0.5,
+    value=0.1,
     step=0.01,
 )
 
@@ -126,7 +136,6 @@ snapshots = st.sidebar.slider(
     value=30,
     step=1,
 )
-
 initial_condition = st.sidebar.selectbox(
     "Initial Condition",
     options=["Gaussian", "Fourier Mode"],
